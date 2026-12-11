@@ -1,20 +1,17 @@
-import io
-
 from rest_framework.renderers import JSONRenderer
-from rest_framework.parsers import JSONParser
+from rest_framework.utils import json
 
 from car.models import Car
 from car.serializers import CarSerializer
 
 
 def serialize_car_object(car: Car) -> bytes:
-    serializer = CarSerializer(car, many=True)
+    serializer = CarSerializer(car)
     return JSONRenderer().render(serializer.data)
 
 
-def deserialize_car_object(json: bytes) -> Car:
-    stream = io.BytesIO(json)
-    data = JSONParser().parse(stream)
+def deserialize_car_object(car_json: bytes) -> Car:
+    data = json.loads(car_json)
     serializer = CarSerializer(data=data)
-    if serializer.is_valid():
-        return Car(**serializer.validated_data)
+    serializer.is_valid(raise_exception=True)
+    return Car(**serializer.validated_data)
