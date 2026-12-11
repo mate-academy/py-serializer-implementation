@@ -16,6 +16,7 @@ class CarSerializer(serializers.Serializer):
         allow_null=True,
         allow_blank=True,
         required=False,
+        max_length=255,
     )
 
     def create(self, validated_data):
