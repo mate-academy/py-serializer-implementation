@@ -12,7 +12,6 @@ def serialize_car_object(car: Car) -> bytes:
     serializer = CarSerializer(car, many=True)
     return JSONRenderer().render(serializer.data)
 
-
 def deserialize_car_object(json: bytes) -> Car:
     stream = io.BytesIO(json)
     data = JSONParser().parse(stream)
